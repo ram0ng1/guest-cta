@@ -91,6 +91,39 @@
     }
 }
 
+// ── Guest CTA in the welcome banner ────────────────────────────────────────
+// Only the buttons go here: the banner already has the forum's own title and
+// message, and a card inside the banner would look boxed in.
+.WelcomeHero-guestCta {
+    margin-top: 16px;
+
+    .GuestCta-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    // The banner's text colour can be anything the theme picks, so the "or"
+    // follows it instead of the muted grey used on the post card.
+    .GuestCta-or {
+        color: inherit;
+        opacity: 0.7;
+    }
+}
+
+@media @phone {
+    .WelcomeHero-guestCta {
+        margin-top: 12px;
+
+        // Big enough to hit with a thumb, sharing the row equally.
+        .GuestCta-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            justify-content: center;
+            padding: 10px 16px;
+        }
+    }
+}
+
 // ── Guest link gating ──────────────────────────────────────────────────────
 // External links inside post bodies are replaced with a lock-icon + label pill;
 // clicking opens the Flarum Login modal.

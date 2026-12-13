@@ -4,6 +4,9 @@ ramon-guest-cta:
       hide_links_label: Ocultar links para visitantes
       hide_links_help: Impedir que visitantes acessem links nos posts. Ao clicar em um link, é exibido um botão de Login / Cadastro.
 
+      show_hero_cta_label: Mostrar os botões de Login / Cadastro no fim do banner de boas-vindas para visitantes
+      show_hero_cta_help: Adiciona os botões abaixo da mensagem de boas-vindas na página inicial. Útil no celular, onde o cabeçalho deixa os próprios botões de Login e Cadastro fora de vista.
+
       show_post_cta_label: Mostrar CTA "Junte-se" após um determinado número de posts para visitantes
       show_post_cta_help: Exibe um card de Login / Cadastro entre os posts de uma discussão, visível apenas para visitantes. Use a posição para escolher após qual post ele aparece.
 

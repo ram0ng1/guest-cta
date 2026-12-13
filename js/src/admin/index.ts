@@ -15,6 +15,13 @@ app.initializers.add('ramon-guest-cta', () => {
     })
 
     .registerSetting({
+      setting: 'guest-cta.show_hero_cta',
+      label: app.translator.trans('ramon-guest-cta.admin.settings.show_hero_cta_label'),
+      help: app.translator.trans('ramon-guest-cta.admin.settings.show_hero_cta_help'),
+      type: 'boolean',
+    })
+
+    .registerSetting({
       setting: 'guest-cta.show_post_cta',
       label: app.translator.trans('ramon-guest-cta.admin.settings.show_post_cta_label'),
       help: app.translator.trans('ramon-guest-cta.admin.settings.show_post_cta_help'),
