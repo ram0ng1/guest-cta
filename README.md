@@ -23,6 +23,7 @@
 
 - **Hide links for guests** — Replace external links inside post bodies with a lock-icon pill that opens the Login modal when clicked. Internal links (mentions, discussion links) are left untouched.
 - **Join CTA between posts** — Insert a Login / Sign Up card after a configurable post position (#1 to #5), or at the end of the discussion. Visible only to guests.
+- **Buttons in the welcome banner** — Add Log In / Sign Up buttons at the end of the home page's welcome banner. On phones the header hides its own buttons, so this is where guests find them. Visible only to guests.
 - **Your own CTA text** — Write the message in the admin panel instead of overriding the translation.
 
 ## Requirements
@@ -51,6 +52,7 @@ All settings are available in the admin panel under the Guest CTA extension:
 | Setting | Description | Default |
 |---|---|---|
 | Hide links for guests | Replace external links in posts with a Login prompt | `false` |
+| Show Log In / Sign Up buttons in the welcome banner | Add the buttons at the end of the welcome banner on the home page | `false` |
 | Show Join CTA after a certain number of posts | Display a Login / Sign Up card in discussions | `false` |
 | CTA position | After post #1 to #5, or at the end of the discussion (only when CTA is enabled) | `1` |
 | CTA text | Your own message, as plain text; line breaks are kept. Leave empty to use the translated default (only when CTA is enabled) | empty |

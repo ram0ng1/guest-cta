@@ -1,10 +1,9 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
-import Button from 'flarum/common/components/Button';
 import type Mithril from 'mithril';
 import type ItemList from 'flarum/common/utils/ItemList';
 import type PostStream from 'flarum/forum/components/PostStream';
-import { openLogIn, openSignUp } from './authModals';
+import ctaButtons from './ctaButtons';
 
 type Position = '1' | '2' | '3' | '4' | '5' | 'end';
 
@@ -15,33 +14,18 @@ const position = () => app.forum.attribute<Position | undefined>('guestCtaPositi
  * @param key Needed wherever the CTA sits among the stream's own items, which
  *   are keyed. Left out inside `afterFirstPostItems`, whose items are not.
  */
-const cta = (key?: string) => {
-  // A forum that has closed registration has nothing to offer but logging in.
-  const signUp = app.forum.attribute<boolean>('allowSignUp');
-
-  return (
-    <div className="PostStream-item PostStream-guestCta" key={key}>
-      <div className="GuestCta-wrapper">
-        <div className="GuestCta">
-          <span className="GuestCta-text">
-            {app.forum.attribute<string | undefined>('guestCtaText') || app.translator.trans('ramon-guest-cta.forum.post_cta.text')}
-          </span>
-          <span className="GuestCta-buttons">
-            <Button className="Button Button--primary GuestCta-btn GuestCta-btn--login" icon="fas fa-sign-in-alt" onclick={openLogIn}>
-              {app.translator.trans('core.forum.header.log_in_link')}
-            </Button>
-            {signUp && <span className="GuestCta-or">{app.translator.trans('ramon-guest-cta.forum.post_cta.or')}</span>}
-            {signUp && (
-              <Button className="Button GuestCta-btn GuestCta-btn--signup" icon="fas fa-user-plus" onclick={openSignUp}>
-                {app.translator.trans('core.forum.header.sign_up_link')}
-              </Button>
-            )}
-          </span>
-        </div>
+const cta = (key?: string) => (
+  <div className="PostStream-item PostStream-guestCta" key={key}>
+    <div className="GuestCta-wrapper">
+      <div className="GuestCta">
+        <span className="GuestCta-text">
+          {app.forum.attribute<string | undefined>('guestCtaText') || app.translator.trans('ramon-guest-cta.forum.post_cta.text')}
+        </span>
+        {ctaButtons()}
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 /**
  * Where in the stream's items the CTA goes, or -1 if it does not belong in

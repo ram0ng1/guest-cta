@@ -37,6 +37,10 @@ class ForumAttributes
                 ->visible($guest)
                 ->get(fn () => $this->showsCta()),
 
+            Attribute::make('guestCtaShowHeroCta')
+                ->visible($guest)
+                ->get(fn () => (bool) $this->settings->get('guest-cta.show_hero_cta')),
+
             Attribute::make('guestCtaPosition')
                 ->visible($guestWithCta)
                 ->get(fn () => $this->position()),

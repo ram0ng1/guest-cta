@@ -55,6 +55,7 @@ final class ForumAttributesTest extends TestCase
             'guest-cta.show_post_cta' => '1',
             'guest-cta.position' => 'end',
             'guest-cta.cta_text' => 'Join us',
+            'guest-cta.show_hero_cta' => '1',
         ];
 
         self::assertSame([], $this->payload($settings, new User()));
@@ -63,7 +64,7 @@ final class ForumAttributesTest extends TestCase
     public function test_a_guest_is_sent_only_the_switches_while_the_cta_is_off(): void
     {
         self::assertSame(
-            ['guestCtaHideLinks' => false, 'guestCtaShowPostCta' => false],
+            ['guestCtaHideLinks' => false, 'guestCtaShowPostCta' => false, 'guestCtaShowHeroCta' => false],
             $this->payload(['guest-cta.position' => '3', 'guest-cta.cta_text' => 'Join us'], new Guest())
         );
     }
@@ -71,7 +72,7 @@ final class ForumAttributesTest extends TestCase
     public function test_a_guest_is_sent_the_position_and_no_text_when_none_was_written(): void
     {
         self::assertSame(
-            ['guestCtaHideLinks' => true, 'guestCtaShowPostCta' => true, 'guestCtaPosition' => '3'],
+            ['guestCtaHideLinks' => true, 'guestCtaShowPostCta' => true, 'guestCtaShowHeroCta' => false, 'guestCtaPosition' => '3'],
             $this->payload(['guest-cta.hide_links' => '1', 'guest-cta.show_post_cta' => '1', 'guest-cta.position' => '3', 'guest-cta.cta_text' => "  \n "], new Guest())
         );
     }
@@ -82,6 +83,16 @@ final class ForumAttributesTest extends TestCase
 
         self::assertSame('end', $payload['guestCtaPosition']);
         self::assertSame("Hallo!\nZeile zwei", $payload['guestCtaText']);
+    }
+
+    public function test_the_banner_buttons_have_their_own_switch(): void
+    {
+        $payload = $this->payload(['guest-cta.show_hero_cta' => '1'], new Guest());
+
+        // On while the CTA between posts stays off, and nothing of it leaks.
+        self::assertTrue($payload['guestCtaShowHeroCta']);
+        self::assertFalse($payload['guestCtaShowPostCta']);
+        self::assertArrayNotHasKey('guestCtaPosition', $payload);
     }
 
     public function test_an_unknown_position_falls_back_to_the_first_post(): void

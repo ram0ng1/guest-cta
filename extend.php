@@ -19,7 +19,8 @@ return [
         ->default('guest-cta.show_post_cta', false)
         ->default('guest-cta.position', '1')
         ->default('guest-cta.cta_text', '')
-        ->default('guest-cta.hide_links', false),
+        ->default('guest-cta.hide_links', false)
+        ->default('guest-cta.show_hero_cta', false),
 
     // Sent to guests only. See ForumAttributes.
     (new Extend\ApiResource(ForumResource::class))
